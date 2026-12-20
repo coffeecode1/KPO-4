@@ -1,0 +1,193 @@
+{
+  "info": {
+    "name": "ВышМаркет",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "user_id",
+      "value": "1"
+    },
+    {
+      "key": "order_id",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Создать счёт",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "{{base}}/accounts?user_id={{user_id}}",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "accounts"
+          ],
+          "query": [
+            {
+              "key": "user_id",
+              "value": "{{user_id}}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Пополнить счёт",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "{{base}}/accounts/top-up?user_id={{user_id}}",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "accounts",
+            "top-up"
+          ],
+          "query": [
+            {
+              "key": "user_id",
+              "value": "{{user_id}}"
+            }
+          ]
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"amount\": 100000\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Посмотреть баланс",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base}}/accounts?user_id={{user_id}}",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "accounts"
+          ],
+          "query": [
+            {
+              "key": "user_id",
+              "value": "{{user_id}}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Создать заказ",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "{{base}}/orders?user_id={{user_id}}",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "orders"
+          ],
+          "query": [
+            {
+              "key": "user_id",
+              "value": "{{user_id}}"
+            }
+          ]
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"amount\": 30000,\n  \"description\": \"Кепка васи басты\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 201) {",
+              "    pm.collectionVariables.set(\"order_id\", pm.response.json().id);",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Посмотреть список заказов",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base}}/orders?user_id={{user_id}}",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "orders"
+          ],
+          "query": [
+            {
+              "key": "user_id",
+              "value": "{{user_id}}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Проверить статус заказа",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base}}/orders/{{order_id}}?user_id={{user_id}}",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "orders",
+            "{{order_id}}"
+          ],
+          "query": [
+            {
+              "key": "user_id",
+              "value": "{{user_id}}"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
